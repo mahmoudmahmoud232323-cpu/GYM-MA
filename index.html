@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تطبيق التدريب: Anterior/Posterior Split</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- Header Section: User Profile & Context -->
+    <header class="site-header">
+      <div class="header-container">
+        <div class="header-logo-section">
+          <span class="header-emoji">🏋</span>
+          <div class="header-text">
+            <h1 class="header-title">نظام التدريب: Anterior/Posterior</h1>
+            <p class="header-subtitle">
+              الهدف: الضخامة العضلية والقوة | المستخدم: 20 سنة، 178 سم، 77 كجم
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Stats/Timer Toggle -->
+        <div class="header-buttons">
+          <button onclick="toggleTimer()" class="timer-toggle-btn">
+            <span>⏱</span>
+            <span>مؤقت الراحة</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="nav-tabs">
+          <button
+            onclick="switchTab('dashboard')"
+            id="tab-dashboard"
+            class="nav-tab active-tab"
+          >
+            📊 لوحة التحكم
+          </button>
+          <button onclick="switchTab('day1')" id="tab-day1" class="nav-tab">
+            اليوم 1: أمامي
+          </button>
+          <button onclick="switchTab('day2')" id="tab-day2" class="nav-tab">
+            اليوم 2: خلفي
+          </button>
+          <button onclick="switchTab('day3')" id="tab-day3" class="nav-tab">
+            اليوم 3: أمامي (B)
+          </button>
+          <button onclick="switchTab('day4')" id="tab-day4" class="nav-tab">
+            اليوم 4: خلفي (B)
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard" class="view-section active-view">
+        <!-- Intro Text -->
+        <div class="dashboard-intro">
+          <h2 class="section-title">نظرة عامة على البرنامج</h2>
+          <p class="section-description">
+            تم تصميم هذا التطبيق التفاعلي لمساعدتك في تتبع وتنفيذ جدول تدريبك
+            الأسبوعي (Anterior/Posterior Split). يركز البرنامج على الكثافة
+            العالية (High Volume) لزيادة الضخامة العضلية والقوة. استخدم علامات
+            التبويب أعلاه للانتقال إلى تمارين اليوم المحدد، واستخدم أدوات التتبع
+            ومؤقت الراحة لضمان الالتزام بالخطة.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-value">3100</span>
+              <span class="stat-label">سعرة حرارية يومياً</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">4</span>
+              <span class="stat-label">أيام تدريب أسبوعياً</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">High</span>
+              <span class="stat-label">Volume Intensity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+          <!-- Chart 1: Volume Balance -->
+          <div class="chart-card">
+            <h3 class="chart-title">توزيع المجموعات العضلية (Volume)</h3>
+            <p class="chart-description">
+              يوضح الرسم البياني التوازن بين عضلات الدفع (الأمامية) والسحب
+              (الخلفية) لضمان نمو متناسق.
+            </p>
+            <div class="chart-wrapper">
+              <canvas id="volumeChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Daily Load -->
+          <div class="chart-card">
+            <h3 class="chart-title">كثافة التدريب اليومية (عدد المجموعات)</h3>
+            <p class="chart-description">
+              يساعدك هذا الرسم في توقع طول وشدة كل يوم تدريبي.
+            </p>
+            <div class="chart-wrapper">
+              <canvas id="intensityChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAY 1 VIEW -->
+      <section id="day1" class="view-section hidden">
+        <div class="day-header">
+          <h2 class="day-title">اليوم الأول: السلسلة الأمامية (دفع) + كور</h2>
+          <p class="day-description">
+            التركيز اليوم على عضلات الفخذ الأمامية (Quads)، الصدر، والأكتاف
+            الأمامية. هذا اليوم يتطلب طاقة عالية للسكوات.
+            <br /><span class="day-note"
+              >💡 ملاحظة: استخدم أزرار الترتيب (🔼🔽) لتغيير موقع
+              التمارين.</span
+            >
+          </p>
+        </div>
+
+        <!-- Warmup -->
+        <div class="warmup-section">
+          <h3 class="warmup-title">🔥 الإحماء (ديناميكي)</h3>
+          <ul class="warmup-list">
+            <li>دوران الورك (10 لكل اتجاه)</li>
+            <li>تمديد الأرجل (10 لكل رجل)</li>
+            <li>حركة الكاحل (10 لكل كاحل)</li>
+            <li>تفعيل لوح الكتف (10 تكرارات)</li>
+          </ul>
+        </div>
+
+        <div id="day1-container" class="exercises-container">
+          <!-- Exercises injected via JS -->
+        </div>
+      </section>
+
+      <!-- DAY 2 VIEW -->
+      <section id="day2" class="view-section hidden">
+        <div class="day-header">
+          <h2 class="day-title">اليوم الثاني: السلسلة الخلفية (سحب) + كور</h2>
+          <p class="day-description">
+            التركيز على الظهر، الفخذ الخلفي (Hamstrings)، والرفعة الميتة. تأكد
+            من استقامة الظهر أثناء الرفعات الثقيلة.
+            <br /><span class="day-note"
+              >💡 ملاحظة: استخدم أزرار الترتيب (🔼🔽) لتغيير موقع
+              التمارين.</span
+            >
+          </p>
+        </div>
+
+        <!-- Warmup -->
+        <div class="warmup-section">
+          <h3 class="warmup-title">🔥 الإحماء</h3>
+          <ul class="warmup-list">
+            <li>تدريبات مفصل الورك (Hip Hinge) - 10 تكرارات</li>
+            <li>تجديف بالأربطة (Band Rows) - 15 تكرار</li>
+          </ul>
+        </div>
+
+        <div id="day2-container" class="exercises-container">
+          <!-- Exercises injected via JS -->
+        </div>
+      </section>
+
+      <!-- DAY 3 VIEW -->
+      <section id="day3" class="view-section hidden">
+        <div class="day-header">
+          <h2 class="day-title">
+            اليوم الثالث: السلسلة الأمامية (تركيز مختلف)
+          </h2>
+          <p class="day-description">
+            التركيز على السكوات الأمامي والطعنات. هذا اليوم يركز بشكل كبير على
+            التوازن وقوة الكور أثناء الحمل الأمامي.
+            <br /><span class="day-note"
+              >💡 ملاحظة: استخدم أزرار الترتيب (🔼🔽) لتغيير موقع
+              التمارين.</span
+            >
+          </p>
+        </div>
+        <div id="day3-container" class="exercises-container"></div>
+      </section>
+
+      <!-- DAY 4 VIEW -->
+      <section id="day4" class="view-section hidden">
+        <div class="day-header">
+          <h2 class="day-title">اليوم الرابع: السلسلة الخلفية (Trap Bar)</h2>
+          <p class="day-description">
+            يوم أخف نسبياً في الرفعات الميتة (Trap Bar) مع تركيز عالي على عزل
+            الظهر والبايسبس.
+            <br /><span class="day-note"
+              >💡 ملاحظة: استخدم أزرار الترتيب (🔼🔽) لتغيير موقع
+              التمارين.</span
+            >
+          </p>
+        </div>
+        <div id="day4-container" class="exercises-container"></div>
+      </section>
+    </main>
+
+    <!-- Footer: Recovery & Notes -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-section">
+            <h3 class="footer-title">🌙 الاستشفاء والنوم</h3>
+            <p class="footer-text">
+              الاستشفاء هو الوقت الذي تنمو فيه العضلات. تأكد من الحصول على
+              <strong>8 ساعات نوم</strong> على الأقل. في أيام الراحة، حافظ على
+              نشاط خفيف (مشية خفيفة) لتسريع الدورة الدموية دون إجهاد.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3 class="footer-title">⚠ ملاحظات هامة</h3>
+            <ul class="footer-list">
+              <li>
+                • هذا البرنامج عالي الكثافة (High Volume). إذا شعرت بألم مفاصل
+                حاد، قلل الوزن.
+              </li>
+              <li>• تأكد من تناول 3100 سعرة حرارية لضمان البناء العضلي.</li>
+              <li>• اشرب كميات كافية من الماء (3-4 لتر) يومياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          Made With ❤️ by Mahmoud Hmada && Abdallah Amr
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Timer Modal (Hidden by default) -->
+    <div id="timer-modal" class="timer-modal hidden">
+      <div class="timer-header">
+        <h4 class="timer-title">⏱ مؤقت الراحة</h4>
+        <button onclick="toggleTimer()" class="timer-close-btn">×</button>
+      </div>
+      <div class="timer-body">
+        <div id="timer-display" class="timer-display">00:00</div>
+        <div class="timer-buttons">
+          <button onclick="startTimer(60)" class="timer-btn">60ث</button>
+          <button onclick="startTimer(90)" class="timer-btn">90ث</button>
+          <button onclick="startTimer(120)" class="timer-btn">120ث</button>
+        </div>
+        <button onclick="resetTimer()" class="timer-reset-btn">
+          إيقاف / تصفير
+        </button>
+      </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+  </body>
+</html>
